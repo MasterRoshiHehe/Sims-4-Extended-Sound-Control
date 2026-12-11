@@ -1,6 +1,6 @@
-"""Extended Sound Control's own settings menu in game dialogs, for players without Sims4VR (whose debug menu
+"""Extended Sound Control's own settings menu in game dialogs, for players without Plumbob VR (whose debug menu
 shows the same pages). Opens with the menu key ("." unless changed in the menu) or the console command esc.menu.
-The pages come from the DLL (src/menu.inc, format in jiggle/docs/MENU-EXPORT.md), the same table Sims4VR reads.
+The pages come from the DLL (src/menu.inc, format in jiggle/docs/MENU-EXPORT.md), the same table Plumbob VR reads.
 Built the way the game's own pickers are (ui/ui_dialog_picker.py)."""
 _m = None
 _log = None

@@ -1,4 +1,4 @@
-// The settings menu, for the Sims 4 VR debug menu and this mod's own menu (esc_menu(), the format is
+// The settings menu, for the Plumbob VR debug menu and this mod's own menu (esc_menu(), the format is
 // jiggle/docs/MENU-EXPORT.md). One row per line, fields separated by TABs: keep the TABs when editing.
 LR"ESC(page	main		Extended Sound Control
 number	main	Master boost	boost	1	4	0.05	100	%.0f%%		Everything louder than the game allows, through its own limiter (no crackle).

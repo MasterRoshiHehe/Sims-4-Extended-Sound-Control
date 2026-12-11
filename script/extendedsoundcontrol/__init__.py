@@ -2,7 +2,7 @@
 module, the game's Python has no ctypes). Volume beyond the game's 100 % (master and per category, through
 the game's own limiter), Clarity (less muffling), and a mixer probe (extendedsoundcontrol_probe.txt).
 
-Its own menu (menu.py) opens with the menu hotkey ("." by default) when Sims4VR isn't installed.
+Its own menu (menu.py) opens with the menu hotkey ("." by default) when Plumbob VR isn't installed.
 Console (Ctrl+Shift+C): esc.menu | esc.boost <percent> | esc.clarity <0/1> [floor Hz] | esc.probe | esc.status
 """
 import os
