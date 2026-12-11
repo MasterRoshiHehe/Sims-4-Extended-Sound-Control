@@ -1,7 +1,7 @@
 // Extended Sound Control (formerly Claude Sound): sound settings for The Sims 4
 // (volume beyond the game's 100 %, per category, clarity). A standalone mod: its
-// own menu opens with a hotkey ("." by default) when Sims4VR isn't installed;
-// with Sims4VR its settings show on the VR debug menu through esc_get / esc_set
+// own menu opens with a hotkey ("." by default) when Plumbob VR isn't installed;
+// with Plumbob VR its settings show on the VR debug menu through esc_get / esc_set
 // (claudesound_get / claudesound_set kept as aliases).
 //
 // The DLL is also a Python extension module (_extendedsoundcontrol): the game's Python
@@ -45,7 +45,7 @@
 // 0.6.2: esc_quiet("music", gain) for other mods (Claude Bustin Out holds the game's music down while
 // its drive runs): music and menu music at gain x their level until set back to 1; never saved.
 // 0.6.0: renamed Extended Sound Control (files, settings carried over), its own
-// menu with a hotkey when Sims4VR isn't installed, esc_get / esc_set.
+// menu with a hotkey when Plumbob VR isn't installed, esc_get / esc_set.
 // 0.5.0: Ambient boost. The game has no ambient slider; ambience is one of the
 // four buses without one (0, 3, 4, 7). ambient_bus picks it (the player tries
 // 1 .. 4: each change mutes that bus 4 s) and ambient_boost scales it.
@@ -105,7 +105,7 @@ void logLine(const char* fmt, ...) {
 
 // ---------------------------------------------------------------------------
 // Settings: extendedsoundcontrol.ini (shipped), then extendedsoundcontrol_user.ini (changed while
-// playing: the console or the Sims 4 VR debug menu, through esc_set).
+// playing: the console or the Plumbob VR debug menu, through esc_set).
 
 struct Value {
     const char* key;
@@ -123,7 +123,7 @@ Value g_values[] = {
     {"menu_music_boost", 1, {1}},
     {"ambient_boost", 1, {1}},  // the bus picked by ambient_bus (1 .. 4), on top of the master boost
     {"ambient_bus", 1, {1}},    // which of the 4 buses without a slider is ambience (1 .. 4); a change mutes it 4 s
-    {"menu_key", 0xBE, {0xBE}},  // virtual-key code of the menu hotkey without Sims4VR (0xBE = "."; 0 = none)
+    {"menu_key", 0xBE, {0xBE}},  // virtual-key code of the menu hotkey without Plumbob VR (0xBE = "."; 0 = none)
     {"clarity", 1, {1}},             // 1: lift the game's muffling of ordinary sounds (0.4.0)
     {"clarity_floor", 3000, {3000}},  // Hz: the lowest a sound's low-pass may go (500 .. 20000)
     {"pan_log", 1, {1}},              // 1: log what the 3D panner is given (HRTF groundwork, changes no sound)
@@ -1637,7 +1637,7 @@ void startPanProbe() {
 }
 
 // ---------------------------------------------------------------------------
-// Menu hotkey (0.6.0): without Sims4VR the mod opens its own menu (the script's dialogs) on a key,
+// Menu hotkey (0.6.0): without Plumbob VR the mod opens its own menu (the script's dialogs) on a key,
 // "." by default. Read while the game's window has focus; the script asks for presses twice a second.
 
 std::atomic<int> g_menuPresses{0};
@@ -1768,7 +1768,7 @@ PyObject* pyLog(PyObject*, PyObject* args) {
     return none();
 }
 
-// menu_presses() -> menu hotkey presses since the last call; has_vr() -> 1 when Sims4VR is loaded.
+// menu_presses() -> menu hotkey presses since the last call; has_vr() -> 1 when Plumbob VR is loaded.
 PyObject* pyMenuPresses(PyObject*, PyObject*) { return py.Py_BuildValue("i", g_menuPresses.exchange(0)); }
 PyObject* pyHasVr(PyObject*, PyObject*) { return py.Py_BuildValue("i", vrPresent() ? 1 : 0); }
 
@@ -1820,7 +1820,7 @@ PyMethodDef methods[] = {
     {"capture", pyCapture, METH_VARARGS, "capture(1) listen for a new menu key; capture(0) -> the key pressed"},
     {"key_name", pyKeyName, METH_VARARGS, "key_name(vk) -> the key's name"},
     {"menu_presses", pyMenuPresses, METH_NOARGS, "menu hotkey presses since the last call"},
-    {"has_vr", pyHasVr, METH_NOARGS, "1 when Sims4VR is loaded (it shows these settings itself)"},
+    {"has_vr", pyHasVr, METH_NOARGS, "1 when Plumbob VR is loaded (it shows these settings itself)"},
     {"set", pySet, METH_VARARGS, "set(name, value) -> 1 for a known setting"},
     {"get", pyGet, METH_VARARGS, "get(name) -> value of an extendedsoundcontrol.ini setting, or None"},
     {"status", pyStatus, METH_NOARGS, "(known game build, probe running, probes written, buses, boost)"},
@@ -1876,7 +1876,7 @@ BOOL WINAPI DllMain(HINSTANCE instance, DWORD reason, LPVOID) {
     return TRUE;
 }
 
-// For other mods (the Sims 4 VR debug menu): read and change a setting by its
+// For other mods (the Plumbob VR debug menu): read and change a setting by its
 // extendedsoundcontrol.ini key. 1 = known key.
 extern "C" __declspec(dllexport) int esc_get(const char* key, float* out) {
     Value* v = findValue(key);
