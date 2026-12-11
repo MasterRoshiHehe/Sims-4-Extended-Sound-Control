@@ -1,7 +1,7 @@
 # Extended Sound Control (formerly Claude Sound)
 
 Standalone Sims 4 sound settings mod (game 1.128.90.1030, DX11), renamed 2026-10-17 (user). Works with or
-without Sims4VR: without it, its own menu (script/extendedsoundcontrol/menu.py, game pickers) opens with a
+without Plumbob VR: without it, its own menu (script/extendedsoundcontrol/menu.py, game pickers) opens with a
 hotkey ("." by default); with it, the VR debug menu shows the settings through `esc_get` / `esc_set`
 (rows spec: docs/VR-ROWS.md; `claudesound_get/set` kept as aliases). Settings carry over from claudesound_user.ini.
 
